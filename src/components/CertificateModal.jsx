@@ -266,20 +266,22 @@ export default function CertificateModal({ cert, onClose }) {
 
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <Award size={14} color="#A855F7" /> Regd. Number & Grade
+              <Award size={14} color="#A855F7" /> {cert.planId ? 'Plan ID & Grade' : 'Regd. Number & Grade'}
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#A855F7' }}>
-              {cert.grade || 'Grade A (EXCELLENT)'}
+              {cert.grade || 'Verified Completion'}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>Reg No: {cert.regNo || cert.planId || '20200'}</div>
+            <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>
+              {cert.planId ? `Plan ID: ${cert.planId}` : (cert.regNo ? `Reg No: ${cert.regNo}` : '')}
+            </div>
           </div>
 
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <MapPin size={14} color="#10B981" /> Institution & Centre
+              <MapPin size={14} color="#10B981" /> Institution & Location / Centre
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main, #F1F5F9)' }}>
-              {cert.centre || 'PALAYAMKOTTAI'}
+              {cert.centre || 'ONLINE'}
             </div>
             <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>{cert.institution || cert.issuer}</div>
           </div>
