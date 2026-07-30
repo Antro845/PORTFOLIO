@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ExternalLink, Download, ShieldCheck, Award, Calendar, MapPin, BookOpen, ZoomIn, CheckCircle2, Layers } from 'lucide-react';
+import { X, ExternalLink, Download, ShieldCheck, Award, Calendar, MapPin, BookOpen, ZoomIn, CheckCircle2, Layers, UserCheck, Globe, Star } from 'lucide-react';
 
 export default function CertificateModal({ cert, onClose }) {
   const [isZoomed, setIsZoomed] = useState(false);
@@ -7,8 +7,8 @@ export default function CertificateModal({ cert, onClose }) {
 
   if (!cert) return null;
 
-  const pages = cert.pages || (cert.imageUrl ? [cert.imageUrl] : ['/certificates/adad_certificate.png']);
-  const pdfUrl = cert.pdfUrl || '/certificates/adad_certificate.pdf';
+  const pages = cert.pages || (cert.imageUrl ? [cert.imageUrl] : ['/certificates/life_changers_internship.png']);
+  const pdfUrl = cert.pdfUrl || '/certificates/life_changers_internship.pdf';
   const currentImgUrl = pages[activePageIndex] || pages[0];
   const downloadName = cert.downloadName || `${cert.title.replace(/[^a-zA-Z0-9]/g, '_')}_Certificate.pdf`;
 
@@ -120,7 +120,7 @@ export default function CertificateModal({ cert, onClose }) {
         </div>
 
         {/* Modal Header */}
-        <div style={{ marginBottom: '1.5rem', paddingRight: '3rem' }}>
+        <div style={{ marginBottom: '1.2rem', paddingRight: '3rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
             <span
               style={{
@@ -151,9 +151,33 @@ export default function CertificateModal({ cert, onClose }) {
           )}
         </div>
 
+        {/* Evaluation Remark banner if present */}
+        {cert.remark && (
+          <div
+            style={{
+              padding: '0.85rem 1.2rem',
+              borderRadius: '10px',
+              background: 'rgba(16, 185, 129, 0.08)',
+              borderLeft: '4px solid #10B981',
+              borderTop: '1px solid rgba(16, 185, 129, 0.2)',
+              borderRight: '1px solid rgba(16, 185, 129, 0.2)',
+              borderBottom: '1px solid rgba(16, 185, 129, 0.2)',
+              fontSize: '0.9rem',
+              color: 'var(--text-main, #E2E8F0)',
+              marginBottom: '1.5rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.6rem'
+            }}
+          >
+            <Star size={18} color="#10B981" style={{ flexShrink: 0 }} />
+            <span><strong>Official Remark:</strong> "{cert.remark}"</span>
+          </div>
+        )}
+
         {/* Page Switcher Tabs if multiple pages exist */}
         {pages.length > 1 && (
-          <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1rem' }}>
+          <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
             {pages.map((_, idx) => (
               <button
                 key={idx}
@@ -174,7 +198,9 @@ export default function CertificateModal({ cert, onClose }) {
                 }}
               >
                 <Layers size={14} color={activePageIndex === idx ? cert.color || '#38BDF8' : '#94A3B8'} />
-                {idx === 0 ? 'Page 1: Certificate' : 'Page 2: Official Transcript'}
+                {cert.pageNames && cert.pageNames[idx]
+                  ? cert.pageNames[idx]
+                  : (idx === 0 ? 'Page 1: Certificate' : `Page ${idx + 1}: Official Document`)}
               </button>
             ))}
           </div>
@@ -245,18 +271,18 @@ export default function CertificateModal({ cert, onClose }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
             gap: '1rem',
             padding: '1.2rem',
             borderRadius: '12px',
             background: 'rgba(255, 255, 255, 0.03)',
             border: '1px solid var(--border-subtle, rgba(255,255,255,0.08))',
-            marginBottom: '1.8rem'
+            marginBottom: '1.5rem'
           }}
         >
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <Calendar size={14} color={cert.color || '#38BDF8'} /> Completion Date & Duration
+              <Calendar size={14} color={cert.color || '#38BDF8'} /> Issue Date & Duration
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main, #F1F5F9)' }}>
               {cert.date || '01-Jul-2024 to 01-Jul-2025'}
@@ -266,26 +292,92 @@ export default function CertificateModal({ cert, onClose }) {
 
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <Award size={14} color="#A855F7" /> {cert.planId ? 'Plan ID & Grade' : 'Regd. Number & Grade'}
+              <Award size={14} color="#A855F7" /> {cert.planId ? 'Plan ID & Grade' : (cert.regNo ? 'Ref / Project & Grade' : 'Grade / Remarks')}
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#A855F7' }}>
               {cert.grade || 'Verified Completion'}
             </div>
             <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>
-              {cert.planId ? `Plan ID: ${cert.planId}` : (cert.regNo ? `Reg No: ${cert.regNo}` : '')}
+              {cert.planId ? `Plan ID: ${cert.planId}` : (cert.regNo ? `Ref: ${cert.regNo}` : '')}
             </div>
           </div>
 
           <div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <MapPin size={14} color="#10B981" /> Institution & Location / Centre
+              <MapPin size={14} color="#10B981" /> Institution & Location
             </div>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main, #F1F5F9)' }}>
               {cert.centre || 'ONLINE'}
             </div>
             <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>{cert.institution || cert.issuer}</div>
           </div>
+
+          {cert.recipient && (
+            <div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
+                <UserCheck size={14} color="#38BDF8" /> Certified Recipient
+              </div>
+              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main, #F1F5F9)' }}>
+                {cert.recipient}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>Web Development Intern</div>
+            </div>
+          )}
         </div>
+
+        {/* Authorized Signatories & Contact block */}
+        {(cert.signatories || cert.contactWebsite) && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '1rem',
+              padding: '1.2rem',
+              borderRadius: '12px',
+              background: 'rgba(56, 189, 248, 0.04)',
+              border: '1px solid rgba(56, 189, 248, 0.15)',
+              marginBottom: '1.5rem'
+            }}
+          >
+            {cert.signatories && cert.signatories.length > 0 && (
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
+                  <ShieldCheck size={14} color="#10B981" /> Authorized Signatories
+                </div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#10B981', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  {cert.signatories.map((sig, sIdx) => (
+                    <div key={sIdx} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <CheckCircle2 size={13} color="#10B981" /> {sig}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {cert.contactWebsite && (
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
+                  <Globe size={14} color="#A855F7" /> Organization Details & Contact
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--text-main, #F1F5F9)', fontWeight: 600 }}>
+                  <a
+                    href={`https://${cert.contactWebsite.replace(/^https?:\/\//, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#A855F7', textDecoration: 'underline' }}
+                  >
+                    {cert.contactWebsite}
+                  </a>
+                  {cert.contactEmail && (
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94A3B8)', marginTop: '3px' }}>
+                      {cert.contactEmail} {cert.contactPhone ? `| ${cert.contactPhone}` : ''}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Projects Completed if present */}
         {cert.projects && cert.projects.length > 0 && (
@@ -308,7 +400,7 @@ export default function CertificateModal({ cert, onClose }) {
                     fontWeight: 600
                   }}
                 >
-                  Project {pIdx + 1}: {proj}
+                  Project: {proj}
                 </span>
               ))}
             </div>
@@ -347,7 +439,7 @@ export default function CertificateModal({ cert, onClose }) {
         {/* Footer Actions */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'flex-end', paddingTop: '1.2rem', borderTop: '1px solid var(--border-subtle, rgba(255,255,255,0.08))' }}>
           <a
-            href={pdfUrl}
+            href={activePageIndex === 1 && cert.lorPdfUrl ? cert.lorPdfUrl : pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn"
@@ -366,12 +458,12 @@ export default function CertificateModal({ cert, onClose }) {
               cursor: 'pointer'
             }}
           >
-            <ExternalLink size={17} /> Open Official PDF
+            <ExternalLink size={17} /> Open Official PDF {activePageIndex === 1 && cert.lorPdfUrl ? '(LOR)' : '(Certificate)'}
           </a>
 
           <a
-            href={pdfUrl}
-            download={downloadName}
+            href={activePageIndex === 1 && cert.lorPdfUrl ? cert.lorPdfUrl : pdfUrl}
+            download={activePageIndex === 1 && cert.lorDownloadName ? cert.lorDownloadName : downloadName}
             className="btn"
             style={{
               display: 'inline-flex',
@@ -395,3 +487,4 @@ export default function CertificateModal({ cert, onClose }) {
     </div>
   );
 }
+

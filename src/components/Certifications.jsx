@@ -74,6 +74,77 @@ export default function Certifications() {
       coverage: ['Python', 'MySQL', 'MongoDB', 'NumPy', 'Pandas', 'Matplotlib', 'Scikit-Learn', 'TensorFlow & Keras', 'Git']
     },
     {
+      id: 'life-changers-internship',
+      title: 'Web Development Internship Certificate',
+      subTitle: 'Life Changers IND | Project: MEDICINE AI',
+      issuer: 'Life Changers IND (Tirunelveli)',
+      recipient: 'Mr. ANTRO PRATHIK SAM M',
+      desc: '30-day intensive Web Development internship, working on project development and system analysis for MEDICINE AI with future technology integration. Awarded with performance exceeding expectations.',
+      tags: ['Life Changers IND', 'Web Development', 'MEDICINE AI', 'Python', 'Full Stack', 'Tirunelveli'],
+      color: '#38BDF8',
+      hasCertificate: true,
+      pdfUrl: '/certificates/life_changers_internship.pdf',
+      imageUrl: '/certificates/life_changers_internship.png',
+      downloadName: 'Antro_Prathik_Sam_Life_Changers_Internship_Certificate.pdf',
+      date: '09 August 2025',
+      duration: '30 Days',
+      grade: 'Exceeded Expectations',
+      regNo: 'MEDICINE AI',
+      institution: 'Life Changers IND, Tirunelveli',
+      centre: 'Reddiarpatti, Tirunelveli - 627007',
+      remark: 'His performance exceeded expectations and he has completed the project successfully on time.',
+      signatories: [
+        'Mr. NARAYANAN M (Project Manager)',
+        'MR. NOVA ALOYSIUS ELTON X (Admin)'
+      ],
+      contactWebsite: 'www.lifechangersind.com',
+      contactEmail: 'Lifechangersind@gmail.com',
+      contactPhone: '+91 9486042369',
+      projects: ['MEDICINE AI (AI & Web Development Project)'],
+      coverage: ['Web Development', 'MEDICINE AI Project', 'Python & Full Stack', 'System Analysis', 'Future Tech']
+    },
+    {
+      id: 'codealpha-ai-internship',
+      title: 'AI Virtual Internship & LOR',
+      subTitle: 'CodeAlpha | Certificate of Completion & Letter of Recommendation',
+      issuer: 'CodeAlpha (MSME Recognized)',
+      recipient: 'Antro Prathik Sam M',
+      desc: '1-month Artificial Intelligence Virtual Internship covering Computer Vision, Object Detection, NLP, and FAQ Chatbots. Earned Certificate of Completion and Letter of Recommendation (LOR).',
+      tags: ['CodeAlpha', 'Artificial Intelligence', 'Machine Learning', 'Computer Vision', 'NLP', 'LOR Awarded', 'MSME Verified'],
+      color: '#A855F7',
+      hasCertificate: true,
+      pdfUrl: '/certificates/codealpha_ai_certificate.pdf',
+      imageUrl: '/certificates/codealpha_ai_certificate.png',
+      lorPdfUrl: '/certificates/codealpha_lor.pdf',
+      lorImageUrl: '/certificates/codealpha_lor.png',
+      pages: [
+        '/certificates/codealpha_ai_certificate.png',
+        '/certificates/codealpha_lor.png'
+      ],
+      pageNames: [
+        'Page 1: Certificate of Completion',
+        'Page 2: Letter of Recommendation (LOR)'
+      ],
+      downloadName: 'Antro_Prathik_Sam_CodeAlpha_AI_Certificate.pdf',
+      lorDownloadName: 'Antro_Prathik_Sam_CodeAlpha_LOR.pdf',
+      date: '10th Nov 2025 to 10th Dec 2025',
+      issueDate: '12th December 2025',
+      duration: '1 Month Virtual Internship',
+      grade: 'Exceeded Expectations & LOR Awarded',
+      regNo: 'CA/SE1/5747',
+      institution: 'CodeAlpha Software Development',
+      centre: 'ONLINE / REMOTE',
+      remark: 'Exhibited performance in this role, excellent analytical skills, and demonstrated a high level of productivity. Wholeheartedly recommended for future endeavors by Founder & CEO Swati Sri.',
+      signatories: [
+        'Swati Sri (Founder & CEO, CodeAlpha)'
+      ],
+      contactWebsite: 'www.codealpha.tech',
+      contactEmail: 'services@codealpha.tech',
+      contactPhone: '+91 9336576683',
+      projects: ['Real-time Object Detection AI', 'Multilingual Language Translator', 'Interactive FAQ Chatbot'],
+      coverage: ['Artificial Intelligence', 'Machine Learning Workflows', 'Computer Vision', 'Object Detection', 'NLP', 'Python Scripting', 'Conversational AI / Chatbots']
+    },
+    {
       id: 'csc-python',
       title: 'Python Programming',
       subTitle: 'Core & Advanced Python Certificate',
